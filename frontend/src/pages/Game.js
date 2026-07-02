@@ -75,8 +75,10 @@ export default function Game() {
 
     if (res === "correct") {
       setShowConfetti(true);
+      new Audio("https://cdn.pixabay.com/download/audio/2021/08/04/audio_0625c1539c.mp3").play().catch(e => console.log(e));
     } else if (res === "wrong") {
       setTeaching(true);
+      new Audio("https://cdn.pixabay.com/download/audio/2021/08/04/audio_c6ccf3232f.mp3").play().catch(e => console.log(e));
     }
   };
 

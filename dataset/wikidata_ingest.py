@@ -166,6 +166,32 @@ def main():
     } LIMIT 500
     '''
     
+    # 4. Global Athletes
+    q_athletes = '''
+    SELECT ?itemLabel ?genderLabel ?countryLabel ?occupationLabel (BOUND(?dod) AS ?isDead) WHERE {
+      ?item wdt:P31 wd:Q5; wdt:P106 wd:Q2066131; wikibase:sitelinks ?sl .
+      OPTIONAL { ?item wdt:P570 ?dod . }
+      OPTIONAL { ?item wdt:P21 ?gender . }
+      OPTIONAL { ?item wdt:P27 ?country . }
+      OPTIONAL { ?item wdt:P106 ?occupation . }
+      FILTER(?sl > 60)
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    } LIMIT 500
+    '''
+    
+    # 5. Global Scientists
+    q_scientists = '''
+    SELECT ?itemLabel ?genderLabel ?countryLabel ?occupationLabel (BOUND(?dod) AS ?isDead) WHERE {
+      ?item wdt:P31 wd:Q5; wdt:P106 wd:Q901; wikibase:sitelinks ?sl .
+      OPTIONAL { ?item wdt:P570 ?dod . }
+      OPTIONAL { ?item wdt:P21 ?gender . }
+      OPTIONAL { ?item wdt:P27 ?country . }
+      OPTIONAL { ?item wdt:P106 ?occupation . }
+      FILTER(?sl > 60)
+      SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+    } LIMIT 300
+    '''
+    
     chars = []
     
     def process_bindings(bindings, is_fictional=False):
@@ -191,6 +217,12 @@ def main():
     
     print("Fetching Fictional Characters...")
     process_bindings(query_wikidata(q_fictional), is_fictional=True)
+
+    print("Fetching Athletes...")
+    process_bindings(query_wikidata(q_athletes))
+
+    print("Fetching Scientists...")
+    process_bindings(query_wikidata(q_scientists))
     
     # Deduplicate by name
     seen = set()
